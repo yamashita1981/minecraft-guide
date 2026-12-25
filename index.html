@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17251c">
+<title>Minecraft解説図鑑</title>
+<style>
+:root {
+  --bg:#101812;
+  --panel:#1b2920;
+  --panel2:#24362a;
+  --green:#65c879;
+  --gold:#e5bd62;
+  --text:#f1f5ef;
+  --muted:#a8b5a9;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+}
+header{
+  background:linear-gradient(135deg,#244b32,#17291e);
+  padding:24px 18px 30px;
+  border-bottom:3px solid #507b48;
+}
+.container{max-width:1100px;margin:auto}
+.logo{font-size:13px;color:#b9d8bd;letter-spacing:2px}
+h1{font-size:30px;margin:12px 0}
+header p{color:#d0e2d0;line-height:1.8;margin:0}
+nav{
+  display:flex;gap:9px;overflow-x:auto;
+  padding:14px 0;scrollbar-width:none;
+}
+nav button,.filter{
+  border:1px solid #49604c;
+  background:var(--panel);
+  color:var(--text);
+  border-radius:22px;
+  padding:10px 16px;
+  white-space:nowrap;
+  cursor:pointer;
+}
+nav button.active,.filter.active{
+  background:var(--green);
+  color:#102015;
+  border-color:var(--green);
+  font-weight:bold;
+}
+main{padding:18px}
+.hero{
+  background:linear-gradient(120deg,#304b32,#1b3023);
+  border:1px solid #54764e;
+  border-radius:18px;
+  padding:23px;
+  margin-bottom:24px;
+}
+.hero h2{font-size:23px;margin:0 0 10px}
+.hero p{color:#d1e0d0;line-height:1.8}
+.search{
+  width:100%;
+  padding:15px;
+  border:1px solid #607963;
+  border-radius:12px;
+  background:#17231b;
+  color:white;
+  font-size:16px;
+  margin:10px 0 18px;
+}
+.search:focus{outline:2px solid var(--green)}
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:22px 0 14px;
+}
+.section-title h2{font-size:21px}
+.count{color:var(--muted);font-size:13px}
+.categories{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.category{
+  background:var(--panel);
+  border:1px solid #354b39;
+  border-radius:13px;
+  padding:15px 5px;
+  text-align:center;
+  color:var(--text);
+  cursor:pointer;
+}
+.category span{display:block;font-size:27px;margin-bottom:7px}
+.category small{color:var(--muted)}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(145px,1fr));
+  gap:13px;
+}
+.card{
+  background:var(--panel);
+  border:1px solid #354b39;
+  border-radius:14px;
+  overflow:hidden;
+}
+.card-icon{
+  height:105px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#344b36,#233327);
+  font-size:49px;
+}
+.card-body{padding:13px}
+.card h3{font-size:16px;margin:0 0 8px}
+.card p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
+.tag{
+  display:inline-block;
+  color:var(--gold);
+  font-size:11px;
+  margin-bottom:8px;
+}
+.empty{
+  color:var(--muted);
+  padding:30px;
+  text-align:center;
+  grid-column:1/-1;
+}
+footer{
+  text-align:center;
+  padding:35px 15px;
+  color:var(--muted);
+  font-size:12px;
+  border-top:1px solid #354b39;
+  margin-top:40px;
+}
+@media(min-width:700px){
+  header{padding:38px 25px}
+  h1{font-size:38px}
+  main{padding:25px}
+  .categories{grid-template-columns:repeat(6,1fr)}
+  .hero{padding:35px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="logo">MINECRAFT ENCYCLOPEDIA</div>
+    <h1>⛏ Minecraft解説図鑑</h1>
+    <p>マインクラフトの世界を、もっと深く知ろう。<br>
+    ブロック・アイテム・モブ・バイオーム・レシピを紹介。</p>
+  </div>
+</header>
+
+<div class="container">
+  <main>
+    <section class="hero">
+      <h2>🌍 Minecraftの世界へようこそ！</h2>
+      <p>知りたいブロックやアイテムを検索してみよう。<br>
+      初心者から上級者まで楽しめる日本語解説図鑑です。</p>
+    </section>
+
+    <input id="search" class="search" type="search"
+      placeholder="🔍 名前やキーワードで検索..." aria-label="図鑑を検索">
+
+    <div class="section-title">
+      <h2>📚 カテゴリ</h2>
+    </div>
+
+    <div class="categories">
+      <button class="category" data-category="ブロック">
+        <span>🧱</span>ブロック<small>建築・素材</small>
+      </button>
+      <button class="category" data-category="アイテム">
+        <span>⚔️</span>アイテム<small>道具・武器</small>
+      </button>
+      <button class="category" data-category="モブ">
+        <span>🐺</span>モブ<small>動物・敵</small>
+      </button>
+      <button class="category" data-category="バイオーム">
+        <span>🌲</span>バイオーム<small>自然・地形</small>
+      </button>
+      <button class="category" data-category="レシピ">
+        <span>🛠️</span>レシピ<small>クラフト</small>
+      </button>
+      <button class="category" data-category="構造物">
+        <span>🏰</span>構造物<small>村・遺跡</small>
+      </button>
+    </div>
+
+    <div class="section-title">
+      <h2>📖 図鑑一覧</h2>
+      <span class="count" id="count"></span>
+    </div>
+
+    <nav id="filters" aria-label="カテゴリフィルター">
+      <button class="filter active" data-filter="すべて">すべて</button>
+      <button class="filter" data-filter="ブロック">ブロック</button>
+      <button class="filter" data-filter="アイテム">アイテム</button>
+      <button class="filter" data-filter="モブ">モブ</button>
+      <button class="filter" data-filter="バイオーム">バイオーム</button>
+      <button class="filter" data-filter="レシピ">レシピ</button>
+      <button class="filter" data-filter="構造物">構造物</button>
+    </nav>
+
+    <div class="cards" id="cards"></div>
+  </main>
+</div>
+
+<footer>
+  Minecraft解説図鑑<br>
+  Minecraftの世界を楽しく学ぼう。<br>
+  <p>※本サイトは非公式のファン制作図鑑です。</p>
+  <p>MinecraftはMojang StudiosおよびMicrosoftの商標です。</p>
+</footer>
+
+<script>
+const entries = [
+  {name:"草ブロック",category:"ブロック",icon:"🌱",desc:"地表を覆う基本的なブロック。"},
+  {name:"石",category:"ブロック",icon:"🪨",desc:"地下や山岳で見つかる基本素材。"},
+  {name:"ダイヤモンド鉱石",category:"ブロック",icon:"💎",desc:"ダイヤモンドを入手できる貴重な鉱石。"},
+  {name:"オークの原木",category:"ブロック",icon:"🪵",desc:"木材や建築素材として使える。"},
+  {name:"鉄の剣",category:"アイテム",icon:"⚔️",desc:"敵との戦闘に使う基本的な武器。"},
+  {name:"ダイヤモンド",category:"アイテム",icon:"💎",desc:"装備や道具の材料になる貴重な資源。"},
+  {name:"作業台",category:"アイテム",icon:"🛠️",desc:"さまざまなアイテムをクラフトできる。"},
+  {name:"エンダーパール",category:"アイテム",icon:"🟣",desc:"投げると着地点へテレポートする。"},
+  {name:"オオカミ",category:"モブ",icon:"🐺",desc:"手懐けることができる動物。"},
+  {name:"クリーパー",category:"モブ",icon:"💚",desc:"プレイヤーに近づくと爆発する敵。"},
+  {name:"村人",category:"モブ",icon:"🧑",desc:"職業に応じたアイテム取引ができる。"},
+  {name:"ゾンビ",category:"モブ",icon:"🧟",desc:"夜間や暗い場所に出現する敵。"},
+  {name:"森林",category:"バイオーム",icon:"🌳",desc:"多くの木々が生い茂る地域。"},
+  {name:"砂漠",category:"バイオーム",icon:"🏜️",desc:"砂や砂岩が広がる乾燥した地域。"},
+  {name:"雪原",category:"バイオーム",icon:"❄️",desc:"雪に覆われた寒冷な地域。"},
+  {name:"松明",category:"レシピ",icon:"🔥",desc:"棒と石炭または木炭で作成できる。"},
+  {name:"チェスト",category:"レシピ",icon:"📦",desc:"木材を使って作る収納ブロック。"},
+  {name:"かまど",category:"レシピ",icon:"♨️",desc:"丸石などを使って作る精錬設備。"},
+  {name:"村",category:"構造物",icon:"🏘️",desc:"村人や建物が集まる集落。"},
+  {name:"要塞",category:"構造物",icon:"🏰",desc:"エンドポータルが存在する地下構造物。"},
+  {name:"ネザー要塞",category:"構造物",icon:"🌋",desc:"ネザーに生成される巨大な構造物。"}
+];
+
+let currentFilter = "すべて";
+
+const cards = document.getElementById("cards");
+const search = document.getElementById("search");
+const count = document.getElementById("count");
+
+function render(){
+  const keyword = search.value.trim().toLowerCase();
+
+  const results = entries.filter(item => {
+    const categoryMatch =
+      currentFilter === "すべて" ||
+      item.category === currentFilter;
+
+    const textMatch =
+      (item.name + item.category + item.desc)
+      .toLowerCase().includes(keyword);
+
+    return categoryMatch && textMatch;
+  });
+
+  count.textContent = results.length + " 件";
+
+  cards.innerHTML = results.length
+    ? results.map(item => `
+      <article class="card">
+        <div class="card-icon">${item.icon}</div>
+        <div class="card-body">
+          <span class="tag">${item.category}</span>
+          <h3>${item.name}</h3>
+          <p>${item.desc}</p>
+        </div>
+      </article>
+    `).join("")
+    : '<div class="empty">該当する図鑑データがありません。</div>';
+}
+
+function setFilter(category){
+  currentFilter = category;
+
+  document.querySelectorAll(".filter").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.filter === category
+    );
+  });
+
+  render();
+  document.getElementById("cards")
+    .scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+document.querySelectorAll(".filter").forEach(button => {
+  button.addEventListener("click", () => {
+    setFilter(button.dataset.filter);
+  });
+});
+
+document.querySelectorAll(".category").forEach(button => {
+  button.addEventListener("click", () => {
+    setFilter(button.dataset.category);
+  });
+});
+
+search.addEventListener("input", render);
+
+render();
+</script>
+
+</body>
+</html>
